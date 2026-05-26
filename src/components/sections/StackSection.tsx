@@ -12,7 +12,7 @@ export function StackSection() {
   }));
 
   return (
-    <section className="border-y border-border/40 bg-surface-primary py-12 md:py-16">
+    <section className="relative z-1 bg-section-muted py-12 md:py-16">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <p className="mb-8 text-center font-mono text-xs uppercase tracking-[0.35em] text-muted-foreground">
           Stack & ferramentas
@@ -24,8 +24,7 @@ export function StackSection() {
           logoHeight={28}
           gap={48}
           pauseOnHover
-          fadeOut
-          fadeOutColor="var(--background)"
+          fadeOut={false}
           ariaLabel="Tecnologias utilizadas"
         />
       </div>

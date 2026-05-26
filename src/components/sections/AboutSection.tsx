@@ -5,7 +5,7 @@ import { about, site } from "@/data/site";
 
 export function AboutSection() {
   return (
-    <Section id="sobre" surface="muted">
+    <Section id="sobre" surface="primary">
       <SectionFull>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
@@ -16,8 +16,8 @@ export function AboutSection() {
               className="mb-0"
             />
 
-            <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2.5">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-accent shadow-[0_0_10px_var(--accent)]" />
+            <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-border bg-muted/50 px-4 py-2.5">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-accent" />
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
                 {site.education}
               </span>
@@ -48,7 +48,7 @@ export function AboutSection() {
                 {about.focus.map((item) => (
                   <li
                     key={item}
-                    className="rounded-full border border-white/10 bg-black/30 px-4 py-2 text-sm text-foreground/90"
+                    className="rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground"
                   >
                     {item}
                   </li>

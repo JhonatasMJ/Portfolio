@@ -1,117 +1,129 @@
-import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Globe, PenTool, Smartphone, Zap, type LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Section, SectionFull } from "@/components/layout/Section";
-import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { services } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-const items = services.slice(0, 4);
+const serviceIcons: LucideIcon[] = [Smartphone, Globe, PenTool, Zap];
+
+const CARD_GAP = 24;
 
 export function ServicesSection() {
-  const [active, setActive] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollState = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setCanScrollLeft(scrollLeft > 8);
+    setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 8);
+  }, []);
+
+  useEffect(() => {
+    updateScrollState();
+    window.addEventListener("resize", updateScrollState);
+    return () => window.removeEventListener("resize", updateScrollState);
+  }, [updateScrollState]);
+
+  const scrollByCard = (direction: "prev" | "next") => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>("article");
+    const step = (card?.offsetWidth ?? 400) + CARD_GAP;
+    el.scrollBy({ left: direction === "next" ? step : -step, behavior: "smooth" });
+    window.setTimeout(updateScrollState, 400);
+  };
 
   return (
     <Section id="servicos" surface="primary">
       <SectionFull>
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5">
-            <SectionHeading
-              label="(SERVICES)"
-              title="Service expertise"
-              description="Design, desenvolvimento e motion com coerência visual — do primeiro pixel até o deploy."
-              className="mb-8"
-            />
+        <SectionHeading
+          label="Serviços /"
+          title="Expertise sob medida."
+          description="Para startups e negócios digitais — do primeiro pixel ao deploy em produção."
+          className="mb-12 md:mb-14"
+        />
 
-            <div className="flex flex-wrap items-center gap-4">
-              <InteractiveHoverButton
-                className="h-12 border-border/80 bg-white/5 px-7 text-sm backdrop-blur-sm"
-                onClick={() =>
-                  document.querySelector("#projetos")?.scrollIntoView({ behavior: "smooth" })
-                }
-              >
-                Ver trabalhos
-              </InteractiveHoverButton>
-              <InteractiveHoverButton
-                className="h-12 border-accent/40 bg-accent/15 px-7 text-sm"
-                onClick={() =>
-                  document.querySelector("#contato")?.scrollIntoView({ behavior: "smooth" })
-                }
-              >
-                Fale comigo
-              </InteractiveHoverButton>
-            </div>
+        <div className="relative">
+          <div
+            ref={scrollRef}
+            onScroll={updateScrollState}
+            className={cn(
+              "flex gap-6 overflow-x-auto pb-4",
+              "snap-x snap-mandatory scroll-smooth",
+              "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            )}
+          >
+            {services.map((service, index) => {
+              const Icon = serviceIcons[index] ?? Globe;
+              return (
+                <motion.article
+                  key={service.title}
+                  initial={{ opacity: 0, y: 32 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.55, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                  whileHover={{ y: -8, transition: { duration: 0.25 } }}
+                  className={cn(
+                    "flex w-[min(100%,340px)] shrink-0 snap-start flex-col",
+                    "min-h-[300px] rounded-2xl border border-border bg-card p-8",
+                    "shadow-sm transition-shadow hover:border-cyan/25 hover:shadow-md",
+                    "md:w-[400px] md:min-h-[340px] md:p-9",
+                    "lg:w-[440px] lg:min-h-[360px]",
+                  )}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="font-heading text-4xl font-semibold tabular-nums text-muted-foreground/60 md:text-[2.75rem]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <Icon
+                      className="size-9 shrink-0 text-cyan md:size-10"
+                      strokeWidth={1.35}
+                      aria-hidden
+                    />
+                  </div>
+
+                  <h3 className="mt-12 font-heading text-2xl font-semibold leading-tight tracking-tight text-foreground md:mt-14 md:text-[1.65rem]">
+                    {service.title}
+                  </h3>
+                  <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
+                    {service.description}
+                  </p>
+                </motion.article>
+              );
+            })}
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="space-y-1">
-              {items.map((service, index) => {
-                const isActive = index === active;
-                return (
-                  <motion.button
-                    key={service.title}
-                    type="button"
-                    onMouseEnter={() => setActive(index)}
-                    onFocus={() => setActive(index)}
-                    onClick={() => setActive(index)}
-                    initial={false}
-                    animate={{
-                      backgroundColor: isActive
-                        ? "rgba(9, 173, 175, 1)"
-                        : "rgba(255, 255, 255, 0)",
-                    }}
-                    transition={{ duration: 0.35, ease: "easeOut" }}
-                    className={cn(
-                      "group w-full rounded-2xl border px-6 py-6 text-left transition-shadow",
-                      "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50",
-                      isActive
-                        ? "border-white/10 text-black shadow-[0_30px_110px_rgba(9,173,175,0.22)]"
-                        : "border-transparent hover:bg-white/5",
-                    )}
-                  >
-                    <div className="flex items-start justify-between gap-6">
-                      <div className="min-w-0">
-                        <p
-                          className={cn(
-                            "font-heading text-2xl font-semibold uppercase tracking-tight md:text-3xl",
-                            isActive ? "text-black" : "text-foreground",
-                          )}
-                        >
-                          {service.title}
-                        </p>
-                        <p
-                          className={cn(
-                            "mt-2 max-w-xl text-sm leading-relaxed md:text-[0.95rem]",
-                            isActive ? "text-black/80" : "text-muted-foreground",
-                          )}
-                        >
-                          {service.description}
-                        </p>
-                      </div>
-
-                      <span
-                        className={cn(
-                          "mt-1 inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-xs font-semibold uppercase tracking-wider transition",
-                          isActive
-                            ? "bg-white text-black"
-                            : "bg-white/5 text-muted-foreground group-hover:text-foreground",
-                        )}
-                      >
-                        Discover <ArrowUpRight className="h-4 w-4" />
-                      </span>
-                    </div>
-
-                    <div
-                      className={cn(
-                        "mt-6 h-px w-full",
-                        isActive ? "bg-black/20" : "bg-white/10",
-                      )}
-                    />
-                  </motion.button>
-                );
-              })}
-            </div>
+          <div className="mt-8 flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => scrollByCard("prev")}
+              disabled={!canScrollLeft}
+              className={cn(
+                "inline-flex size-11 items-center justify-center rounded-full border border-border bg-card",
+                "text-foreground transition-colors hover:border-cyan/40 hover:text-cyan",
+                "disabled:pointer-events-none disabled:opacity-35",
+              )}
+              aria-label="Serviço anterior"
+            >
+              <ChevronLeft className="size-5" strokeWidth={2} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByCard("next")}
+              disabled={!canScrollRight}
+              className={cn(
+                "inline-flex size-11 items-center justify-center rounded-full bg-foreground text-background",
+                "transition-transform hover:scale-105 disabled:pointer-events-none disabled:opacity-35",
+              )}
+              aria-label="Próximo serviço"
+            >
+              <ChevronRight className="size-5" strokeWidth={2} />
+            </button>
           </div>
         </div>
       </SectionFull>

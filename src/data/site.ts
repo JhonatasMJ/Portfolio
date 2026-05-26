@@ -42,6 +42,27 @@ export const heroLines = {
   post: "padrão visual",
 } as const;
 
+export const heroStats = [
+  { value: "Front-end", label: "React · TypeScript" },
+  { value: "UI/UX", label: "Figma · Design systems" },
+  { value: "Remoto", label: "Brasil · Freelance" },
+] as const;
+
+export const heroDisplay = {
+  nameLine: "JHONATAS",
+  roleLeft: "FRONT-END",
+  roleRight: "UI · UX",
+  intro:
+    "Olá! Sou desenvolvedor front-end e designer UI/UX — crio interfaces e produtos digitais com foco em performance e conversão.",
+} as const;
+
+/** Links centrais da navbar (estilo editorial). */
+export const headerNavLinks = [
+  { label: "Serviços", href: "#servicos" },
+  { label: "Projetos", href: "#projetos" },
+  { label: "Contato", href: "#contato" },
+] as const;
+
 export type ProjectType = "web" | "mobile" | "ui-ux" | "automation";
 
 export const projectTypeLabels: Record<ProjectType, string> = {

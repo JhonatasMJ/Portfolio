@@ -10,6 +10,7 @@
     --font-sans: 'Geist Variable', sans-serif;
     --color-accent: var(--accent);
     --color-accent-foreground: var(--accent-foreground);
+    --color-cyan: var(--cyan);
     --color-section-muted: var(--section-muted);
     --color-section-accent: var(--section-accent);
     --color-sidebar-ring: var(--sidebar-ring);
@@ -53,28 +54,30 @@
 }
 
 :root {
-    --surface-primary: oklch(0.99 0 0);
-    --surface-secondary: oklch(0.97 0.01 200);
-    --accent: oklch(0.72 0.14 195);
-    --accent-foreground: oklch(0.98 0 0);
-    --section-muted: oklch(0.97 0.01 200);
-    --section-accent: oklch(0.95 0.02 195);
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
+    --surface-primary: oklch(0.995 0.002 90);
+    --surface-secondary: oklch(0.965 0.004 90);
+    --cyan: oklch(0.56 0.14 236);
+    --accent: var(--cyan);
+    --accent-bright: oklch(0.68 0.15 236);
+    --accent-foreground: oklch(0.99 0 0);
+    --section-muted: oklch(0.965 0.004 90);
+    --section-accent: oklch(0.955 0.006 90);
+    --background: oklch(0.995 0.002 90);
+    --foreground: oklch(0.22 0.01 260);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
+    --card-foreground: oklch(0.22 0.01 260);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
+    --popover-foreground: oklch(0.22 0.01 260);
+    --primary: oklch(0.22 0.01 260);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.965 0.004 90);
+    --secondary-foreground: oklch(0.22 0.01 260);
+    --muted: oklch(0.965 0.004 90);
+    --muted-foreground: oklch(0.52 0.02 260);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
+    --border: oklch(0.9 0.006 90);
+    --input: oklch(0.92 0.006 90);
+    --ring: oklch(0.56 0.12 236);
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -171,21 +174,22 @@
   color: var(--foreground);
 }
 
-/* Fundo global: preto + gradiente sutil */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(1200px 600px at 50% -10%, color-mix(in oklch, var(--accent) 12%, transparent), transparent 55%),
-    radial-gradient(900px 500px at 100% 50%, color-mix(in oklch, var(--accent) 6%, transparent), transparent 50%);
-}
-
 #root {
   position: relative;
   z-index: 1;
+}
+
+.page-grid {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(to right, color-mix(in oklch, var(--border) 80%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--border) 80%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.section-dots {
+  background-image: radial-gradient(circle, color-mix(in oklch, var(--border) 90%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .bg-surface-primary {
@@ -196,27 +200,18 @@ body::before {
   background-color: var(--surface-secondary);
 }
 
-.section-surface-primary::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(800px 400px at 20% 0%, color-mix(in oklch, var(--accent) 8%, transparent), transparent 60%),
-    linear-gradient(180deg, transparent, color-mix(in oklch, black 40%, transparent));
-}
-
+.section-surface-primary::before,
 .section-surface-secondary::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background:
-    radial-gradient(900px 480px at 80% 20%, color-mix(in oklch, var(--accent) 14%, transparent), transparent 58%),
-    radial-gradient(700px 380px at 10% 80%, color-mix(in oklch, var(--accent) 6%, transparent), transparent 55%),
-    linear-gradient(180deg, color-mix(in oklch, var(--accent) 4%, transparent), transparent 40%, color-mix(in oklch, black 30%, transparent));
+  background: transparent;
+}
+
+.section-surface-muted {
+  background-color: var(--section-muted);
 }
 
 .bg-section-muted {

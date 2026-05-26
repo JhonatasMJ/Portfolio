@@ -23,12 +23,11 @@ export function ProjectExpanded({ project, onClose }: ProjectExpandedProps) {
   const bg = project.visualBg ?? "#1d4ed8";
 
   return (
-    <div className="flex max-h-[min(92vh,900px)] w-full flex-col overflow-hidden rounded-[26px] border border-white/10 bg-[#0a0a0c] shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_28px_100px_rgba(0,0,0,0.75)] md:flex-row md:rounded-[28px]">
+    <div className="flex max-h-[min(92vh,900px)] w-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-xl md:flex-row">
       <div
         className="relative flex min-h-[320px] flex-1 flex-col items-center justify-center overflow-hidden px-6 py-10 md:min-h-0 md:w-[56%] md:max-w-[56%] md:py-14"
         style={{ backgroundColor: bg }}
       >
-        <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-white/10 to-transparent" />
         <div className="relative w-full max-w-[520px]" style={{ perspective: "1200px" }}>
           <div
             className="transform-gpu transition-transform duration-500"
@@ -37,7 +36,7 @@ export function ProjectExpanded({ project, onClose }: ProjectExpandedProps) {
             <img
               src={images[activeImage] ?? project.image}
               alt=""
-              className="w-full rounded-xl shadow-[0_40px_80px_rgba(0,0,0,0.45)] ring-1 ring-black/20"
+              className="w-full rounded-xl shadow-lg ring-1 ring-border"
             />
           </div>
         </div>
@@ -52,8 +51,8 @@ export function ProjectExpanded({ project, onClose }: ProjectExpandedProps) {
                 className={cn(
                   "h-14 w-20 shrink-0 overflow-hidden rounded-lg border transition",
                   i === activeImage
-                    ? "border-white ring-2 ring-white/50"
-                    : "border-white/20 opacity-75 hover:opacity-100",
+                    ? "border-background ring-2 ring-background/80"
+                    : "border-background/40 opacity-75 hover:opacity-100",
                 )}
                 aria-label={`Ver imagem ${i + 1}`}
               >
@@ -64,11 +63,11 @@ export function ProjectExpanded({ project, onClose }: ProjectExpandedProps) {
         ) : null}
       </div>
 
-      <div className="relative flex flex-1 flex-col bg-[#0a0a0c] px-6 py-8 md:px-10 md:py-10 lg:max-w-[44%]">
+      <div className="relative flex flex-1 flex-col bg-card px-6 py-8 md:px-10 md:py-10 lg:max-w-[44%]">
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-foreground transition hover:border-accent/50 hover:bg-white/10"
+          className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-muted text-foreground transition hover:border-foreground/30 hover:bg-muted/80"
           aria-label="Fechar"
         >
           <X className="h-4 w-4" />
@@ -86,7 +85,7 @@ export function ProjectExpanded({ project, onClose }: ProjectExpandedProps) {
           {project.tags.map((tag) => (
             <li
               key={tag}
-              className="rounded-full border border-white/20 px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground"
+              className="rounded-full border border-border px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-muted-foreground"
             >
               {tag}
             </li>
@@ -97,7 +96,7 @@ export function ProjectExpanded({ project, onClose }: ProjectExpandedProps) {
           {project.description}
         </p>
 
-        <div className="mt-8 rounded-2xl border border-white/10 bg-white/4 p-5">
+        <div className="mt-8 rounded-2xl border border-border bg-muted/50 p-5">
           <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-accent">
             Resultado de negócio
           </p>
@@ -109,7 +108,7 @@ export function ProjectExpanded({ project, onClose }: ProjectExpandedProps) {
         <div className="mt-auto flex flex-col gap-4 pt-10">
           <button
             type="button"
-            className="group flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-accent-foreground transition hover:brightness-110"
+            className="group flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-semibold text-accent-foreground transition hover:bg-accent/90"
             onClick={() => {
               onClose();
               setTimeout(() => {

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/** Fundo: preto base + gradiente sutil (primary) ou faixa um pouco mais iluminada (muted). */
+/** Fundo: branco (primary) ou faixa cinza-clara (muted). */
 export type SectionSurface = "primary" | "secondary" | "muted";
 
 type SectionProps = {
@@ -26,7 +26,7 @@ const legacyToSurface: Record<
 const surfaceClass: Record<SectionSurface, string> = {
   primary: "bg-surface-primary section-surface-primary",
   secondary: "bg-surface-secondary section-surface-secondary",
-  muted: "bg-surface-secondary section-surface-secondary",
+  muted: "section-surface-muted",
 };
 
 export function Section({
@@ -43,7 +43,12 @@ export function Section({
     <section
       id={id}
       data-reveal={reveal ? "1" : undefined}
-      className={cn("relative py-20 md:py-28", surfaceClass[surface], className)}
+      className={cn(
+        "relative py-24 md:py-32",
+        surface === "muted" && "section-dots",
+        surfaceClass[surface],
+        className,
+      )}
     >
       <div className="relative z-1 mx-auto max-w-7xl px-5 md:px-8">
         <div className="grid grid-cols-12 gap-x-4 gap-y-8 md:gap-x-6">

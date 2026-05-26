@@ -3,14 +3,14 @@ import AnimatedContent from "@/components/AnimatedContent";
 import BlurText from "@/components/BlurText";
 import ScrollReveal from "@/components/ScrollReveal";
 import { site } from "@/data/site";
-import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
+import { Button } from "@/components/ui/button";
 import { Section, SectionFull } from "@/components/layout/Section";
 
 export function ContactSection() {
   return (
-    <Section id="contato" surface="primary">
+    <Section id="contato" surface="muted">
       <SectionFull>
-        <div className="rounded-3xl border border-white/10 bg-black/40 p-8 md:p-14">
+        <div className="rounded-2xl border border-border bg-card p-8 shadow-sm md:p-14">
           <p className="font-mono text-xs uppercase tracking-[0.35em] text-accent">
             Contato /
           </p>
@@ -43,7 +43,7 @@ export function ContactSection() {
                   id="name"
                   name="name"
                   placeholder="Seu nome"
-                  className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-black/30 px-4 text-foreground outline-none ring-accent/30 transition focus:ring-2"
+                  className="mt-2 h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground outline-none ring-ring/40 transition focus:ring-2"
                 />
               </div>
               <div className="md:col-span-1">
@@ -55,7 +55,7 @@ export function ContactSection() {
                   name="email"
                   type="email"
                   placeholder="seu@email.com"
-                  className="mt-2 h-12 w-full rounded-xl border border-white/10 bg-black/30 px-4 text-foreground outline-none ring-accent/30 transition focus:ring-2"
+                  className="mt-2 h-12 w-full rounded-xl border border-border bg-background px-4 text-foreground outline-none ring-ring/40 transition focus:ring-2"
                 />
               </div>
               <div className="md:col-span-2">
@@ -67,16 +67,13 @@ export function ContactSection() {
                   name="message"
                   rows={5}
                   placeholder="Conte sobre seu projeto..."
-                  className="mt-2 min-h-[140px] w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-foreground outline-none ring-accent/30 transition focus:ring-2"
+                  className="mt-2 min-h-[140px] w-full rounded-xl border border-border bg-background px-4 py-3 text-foreground outline-none ring-ring/40 transition focus:ring-2"
                 />
               </div>
               <div className="md:col-span-2 flex flex-wrap items-center gap-4 pt-2">
-                <InteractiveHoverButton
-                  type="submit"
-                  className="h-12 w-full border-accent/40 bg-accent/15 md:w-auto md:px-12"
-                >
+                <Button type="submit" variant="accent" size="xl" className="w-full md:w-auto">
                   Enviar mensagem
-                </InteractiveHoverButton>
+                </Button>
                 <p className="text-sm text-muted-foreground">
                   Ou envie direto para{" "}
                   <a className="text-accent underline-offset-4 hover:underline" href={`mailto:${site.email}`}>
@@ -87,7 +84,7 @@ export function ContactSection() {
             </form>
 
             <aside className="lg:col-span-4">
-              <div className="rounded-2xl border border-white/10 bg-black/30 p-6">
+              <div className="rounded-2xl border border-border bg-muted/40 p-6">
                 <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-accent">
                   Disponível
                 </p>
@@ -98,7 +95,7 @@ export function ContactSection() {
                 <div className="mt-6 space-y-3">
                   <a
                     href={`mailto:${site.email}`}
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-foreground/90 transition hover:border-accent/40"
+                    className="flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground transition hover:border-foreground/30"
                   >
                     <Mail className="h-4 w-4 text-accent" />
                     {site.email}
@@ -107,7 +104,7 @@ export function ContactSection() {
                     href={site.social.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-foreground/90 transition hover:border-accent/40"
+                    className="flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground transition hover:border-foreground/30"
                   >
                     <Code2 className="h-4 w-4 text-accent" />
                     GitHub
@@ -116,7 +113,7 @@ export function ContactSection() {
                     href={site.social.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-sm text-foreground/90 transition hover:border-accent/40"
+                    className="flex items-center gap-3 rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground transition hover:border-foreground/30"
                   >
                     <Link2 className="h-4 w-4 text-accent" />
                     LinkedIn

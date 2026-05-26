@@ -12,6 +12,9 @@ import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { SectionDivider } from "@/components/layout/SectionDivider";
+import { PageDecor } from "@/components/layout/PageDecor";
+import { StackSection } from "@/components/sections/StackSection";
 import { site } from "@/data/site";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -100,10 +103,11 @@ export default function App() {
   }, []);
 
   return (
-    <div className="dark min-h-screen bg-background text-foreground antialiased">
+    <div className="relative min-h-screen bg-background text-foreground antialiased">
+      <PageDecor />
       <div
         ref={introOverlayRef}
-        className="pointer-events-none fixed inset-0 z-130 hidden bg-linear-to-b from-black via-[#0a1214] to-black"
+        className="pointer-events-none fixed inset-0 z-130 hidden bg-background"
         aria-hidden
       >
         <div className="absolute inset-0 grid place-items-center px-6">
@@ -124,12 +128,18 @@ export default function App() {
       <ScrollProgress />
       <CustomCursor />
       <Header />
-      <main>
+      <main className="relative z-1">
         <HeroSection />
+        <StackSection />
+        <SectionDivider from="muted" to="background" variant="slant" />
         <AboutSection />
+        <SectionDivider from="background" to="muted" variant="slant" />
         <ProjectsSection />
+        <SectionDivider from="muted" to="background" variant="step-reverse" />
         <ServicesSection />
+        <SectionDivider from="background" to="muted" variant="slant-reverse" />
         <FaqSection />
+        <SectionDivider from="muted" to="background" variant="step" />
         <ContactSection />
       </main>
       <Footer />

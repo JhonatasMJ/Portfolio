@@ -42,7 +42,7 @@ export function ProjectsSection() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-120 bg-black/70 backdrop-blur-sm"
+                className="fixed inset-0 z-120 bg-foreground/20 backdrop-blur-sm"
               />
             ) : null}
           </AnimatePresence>
@@ -82,7 +82,7 @@ export function ProjectsSection() {
                   layoutId={`card-${project.id}-${id}`}
                   onClick={() => setActive(project)}
                   className={cn(
-                    "group relative overflow-hidden rounded-3xl border border-black/15 bg-black/25 text-left shadow-[0_0_0_1px_rgba(255,255,255,0.04)] transition hover:shadow-[0_30px_90px_rgba(0,0,0,0.55)]",
+                    "group relative overflow-hidden rounded-2xl border border-border bg-card text-left shadow-sm transition hover:border-foreground/20 hover:shadow-md",
                     area,
                   )}
                 >
@@ -93,7 +93,7 @@ export function ProjectsSection() {
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/25 to-black/10" />
+                    <div className="absolute inset-0 bg-foreground/45" />
                   </div>
 
                   <div className="relative flex min-h-[260px] flex-col justify-between p-6 md:min-h-[300px] md:p-8">
@@ -111,7 +111,7 @@ export function ProjectsSection() {
 
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs text-white/70">• {year}</span>
-                      <span className="rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm">
+                      <span className="rounded-full border border-white/30 bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm">
                         Abrir →
                       </span>
                     </div>
